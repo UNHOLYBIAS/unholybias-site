@@ -17,7 +17,7 @@ async function open_(raw){
   const out=await crypto.subtle.decrypt({name:"AES-GCM",iv:un(IV)},k,un(DATA));
   const html=new TextDecoder().decode(out);
   document.open();document.write(html);document.close();
-  if(!document.querySelector('link[rel="manifest"]'))document.head.insertAdjacentHTML("beforeend",PWA);
+  document.querySelectorAll('link[rel="manifest"]').forEach(l=>l.remove());document.head.insertAdjacentHTML("beforeend",PWA);
 }
 async function derive(p){
   const m=await crypto.subtle.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveBits"]);
